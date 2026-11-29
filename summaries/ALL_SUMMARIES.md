@@ -1,3 +1,34 @@
+# Dot Turns 2!
+*2026-11-29* · [Original article](https://www.dot.news/post/6b0b054c7233fa00023fb2d8)
+
+**In one line:** Dot founder Anugrah reflects on the news platform completing its second year with an annual report detailing its reader-supported model, editorial principles, and audience growth.
+
+**Key points:**
+- Dot completed its second year operating without external investments, sponsored posts, or short-form clickbait content.
+- The platform published over 300 evergreen stories over the past year, focusing on public policy, economics, and scientific progress.
+- Approximately 48,500 visitors came to Dot during the year, with 8% to 10% subscribing and a monthly retention rate of over 90%.
+- The team intentionally avoided celebrity gossip, unverified speculation, rage-baiting political comments, and sponsored news.
+- Covered topics ranged from regional developments like India's Ken-Betwa Link to global subjects like Somaliland's statehood hurdles and UN water bankruptcy.
+
+**Numbers and names to remember:**
+- Anugrah: Founder of Dot and author of the reflection.
+- 2 years: The milestone age completed by Dot.
+- 300+: The number of stories written by Dot over the year.
+- ~48,500: The number of visitors to Dot during the year.
+- 8-10%: The percentage of engaged visitors who chose to subscribe.
+- 90%+: Dot's month-on-month subscriber retention rate.
+- DHRUV64: India's microprocessor featured in Dot's tech reporting.
+
+**Why it matters:**
+The report demonstrates that an independent, ad-free news platform can sustain growth through reader subscriptions while prioritizing context and depth over fast-paced viral trends.
+
+**Key terms:**
+- Quick commerce: Rapid delivery services promising order fulfillment within minutes.
+- Illiberal democracy: A political system with formal democratic processes that lacks full democratic protections and openness.
+- CBDC (Central Bank Digital Currency): A digital form of official government currency used to streamline payments and welfare delivery.
+
+---
+
 # Green Cards and Red Tape
 *2026-11-27* · [Original article](https://www.dot.news/post/6b0857f9eaabba00022c53f2)
 

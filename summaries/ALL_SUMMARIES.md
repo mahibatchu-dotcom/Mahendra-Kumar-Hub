@@ -1,3 +1,35 @@
+# Cry Me a River
+*2026-12-03* · [Original article](https://www.dot.news/post/6b104e6f14c3d90002a8ea0d)
+
+**In one line:** The long-standing Kaveri river water conflict between Karnataka and Tamil Nadu stems from colonial-era agreements, geographic differences, and disputes over dam construction and fair water sharing.
+
+**Key points:**
+- The 800 km long Kaveri river originates in Karnataka's Western Ghats and flows into Tamil Nadu, with a basin shared by Tamil Nadu (54%), Karnataka (42%), Kerala (3.5%), and Puducherry (0.2%).
+- Colonial-era agreements signed in 1892 and 1924 heavily favoured the Madras Presidency, leaving Mysore (now Karnataka) with restricted storage capacity and roughly 25% of the river's flow.
+- When the 50-year 1924 agreement expired in 1974, Karnataka began constructing new upstream dams on Kaveri tributaries without Tamil Nadu's consent.
+- Set up in 1990, the Cauvery Water Disputes Tribunal ruled in 2007 that out of 740 TMC of available water in a normal year, Tamil Nadu receives 419 TMC and Karnataka receives 270 TMC.
+- Disagreements continue to flare up over water releases during weak monsoon years and controversial new projects like Karnataka's proposed Mekedatu dam.
+
+**Numbers and names to remember:**
+- 1892 and 1924: years colonial agreements were signed between the Mysore Kingdom and Madras Presidency.
+- 1974: year the 1924 agreement expired, leading Karnataka to build new dams.
+- 2007: year the Cauvery Water Disputes Tribunal issued its final verdict allocating water shares.
+- 740 TMC: total available water volume calculated for the river basin in a normal rainfall year.
+- D.K. Shivakumar: Karnataka Chief Minister mentioning plans for the Mekedatu dam.
+- Sir M. Visvesvaraya: engineer who proposed the Krishna Raja Sagara (KRS) Dam in 1910.
+- Krishna Raja Sagara Dam, Mettur Dam, Mekedatu: major dams and canyon sites along the Kaveri.
+
+**Why it matters:**
+The Kaveri dispute demonstrates how historical, colonial-era resource allocations continue to fuel modern political and legal clashes between neighboring Indian states. Because agricultural livelihoods in downstream regions depend on upstream river flow, monsoon shortages regularly reignite severe regional tensions.
+
+**Key terms:**
+- Drainage basin: all the land area where falling rain and streams drain into a central river.
+- TMC: thousand million cubic feet, a unit used to measure large volumes of water.
+- Prescriptive rights: legal rights claimed through long-established past usage and custom.
+- Equitable apportionment: the legal principle of sharing water resources fairly based on actual human and agricultural needs.
+
+---
+
 # Dot Turns 2!
 *2026-11-29* · [Original article](https://www.dot.news/post/6b0b054c7233fa00023fb2d8)
 

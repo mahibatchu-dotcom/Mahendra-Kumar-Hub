@@ -1,3 +1,37 @@
+# Did Demonetisation Slay Any Demons?
+*2026-12-04* · [Original article](https://www.dot.news/post/6b11a1860bc40100028abd08)
+
+**In one line:** A retrospective on India's 2016 demonetisation policy, detailing its secret preparations, historical context, and impact on digital payments and tax filings.
+
+**Key points:**
+- On November 8, 2016, Prime Minister Narendra Modi announced that ₹500 and ₹1,000 banknotes would cease to be legal tender, invalidating over 86% of India's cash overnight.
+- India had previously conducted demonetisation moves in January 1946 and in 1978 to target unaccounted wealth.
+- Confidential RBI discussions for the 2016 decision began in January 2016, with new ₹2,000 notes designed by August and printed starting in October.
+- The government's stated goals were tackling black money, corruption, fake currency, and terror funding, while encouraging digital payments and bank deposits.
+- Between November 2016 and October 2017, about 5 crore new PMJDY bank accounts opened, daily UPI transactions grew from under 10,000 to over 50 lakh by February 2018, and annual tax filers rose to 6.3 crore over three years.
+
+**Numbers and names to remember:**
+- November 8, 2016: The date ₹500 and ₹1,000 notes were invalidated.
+- 86%: The portion of total currency in circulation (out of ~₹18 lakh crore) removed from legal tender.
+- 1946 and 1978: Previous years India demonetised high-value banknotes.
+- Narendra Modi: Prime Minister of India who announced the policy.
+- Urjit Patel: Former Reserve Bank of India (RBI) Governor who testified about confidential preparations.
+- Arundhati Bhattacharya: Former State Bank of India (SBI) Chairperson.
+- Brajesh Dubey: Kanpur-based journalist who broke the story nearly two weeks before the announcement.
+- RBI (Reserve Bank of India) and SBI (State Bank of India): Major banking institutions involved in currency management.
+
+**Why it matters:**
+Demonetisation affected nearly every Indian citizen directly by wiping out most of the physical cash in circulation overnight. Though disruptive, it triggered a rapid growth in formal bank account ownership, tax filings, and digital payment systems across the country.
+
+**Key terms:**
+- Demonetisation: The act of stripping a legal currency unit of its status as valid money.
+- Black money: Income hidden from tax authorities to evade taxation.
+- Legal tender: Official national money accepted by law for transactions and debt settlement.
+- PMJDY (Pradhan Mantri Jan Dhan Yojana): India's national financial inclusion initiative for opening bank accounts.
+- UPI: A digital system that facilitates instant transfers between bank accounts using mobile devices.
+
+---
+
 # Cry Me a River
 *2026-12-03* · [Original article](https://www.dot.news/post/6b104e6f14c3d90002a8ea0d)
 

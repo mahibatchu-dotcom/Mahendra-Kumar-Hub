@@ -1,3 +1,35 @@
+# A Post-Quantum Internet
+*2026-12-10* · [Original article](https://www.dot.news/post/6b1923b22647660002508427)
+
+**In one line:** Recent findings by AI researchers and recommendations from the US government are driving a move toward post-quantum cryptography to secure the internet against future threats.
+
+**Key points:**
+- The US National Security Agency (NSA) recommended an immediate shift to post-quantum cryptography for national security systems.
+- OpenAI and Anthropic researchers found weaknesses in current internet cryptography while testing unreleased AI models.
+- Current internet security relies on fast symmetric encryption (like AES-256) for scrambling data and asymmetric cryptography (RSA, ECC) for identity checks and key sharing.
+- Asymmetric algorithms rely on mathematical puzzles that quantum computers can quickly solve using methods like Shor's algorithm.
+- Attackers can practice "Harvest Now, Decrypt Later" by storing encrypted data today to crack years later when advanced technology becomes available.
+- Officials emphasize these findings do not pose an immediate security threat to the public.
+
+**Numbers and names to remember:**
+- US National Security Agency (NSA): government agency calling for a switch to post-quantum cryptography.
+- OpenAI and Anthropic: AI research companies that uncovered cryptographic weaknesses.
+- AES-256: a fast, secure symmetric encryption algorithm.
+- RSA and Elliptic Curve Cryptography (ECC): current asymmetric algorithms vulnerable to quantum computing.
+- Shor’s algorithm: a quantum algorithm capable of solving the math puzzles behind RSA encryption.
+
+**Why it matters:**
+Upgrading the internet to post-quantum cryptography is essential to prevent sensitive communications stored today from being unlocked in the future. It ensures long-term security before quantum computers and advanced AI make standard protection obsolete.
+
+**Key terms:**
+- Symmetric encryption: Encryption that uses the exact same key to lock and unlock data.
+- Asymmetric encryption: Encryption using a linked pair of keys—a public key to encrypt data and a private key to decrypt it.
+- Post-quantum cryptography (PQC): New cryptographic systems designed to resist attacks from quantum computers and AI.
+- Harvest Now, Decrypt Later: The practice of recording encrypted internet traffic today to decrypt it later when technology improves.
+- Trapdoor math puzzle: A mathematical problem that is easy to calculate in one direction but extremely hard to calculate in reverse without a private key.
+
+---
+
 # Hot Air and Cold Feet
 *2026-12-08* · [Original article](https://www.dot.news/post/6b16df5dfc591800024aa323)
 

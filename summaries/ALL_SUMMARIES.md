@@ -1,3 +1,35 @@
+# Temple of Doom or Delight?
+*2026-12-12* · [Original article](https://www.dot.news/post/6b1ac6ce7703ea0002046134)
+
+**In one line:** Zomato co-founder Deepinder Goyal has launched Temple, an ₹85,000 head-worn wearable tracker that promises to measure health and brain blood flow despite scientific skepticism.
+
+**Key points:**
+- Temple is a titanium, pill-shaped health tracker attached to the side of the head using double-sided adhesive strips.
+- The first batch of the ₹85,000 device sold out ahead of its early 2027 shipping date, with less than 1% of sales expected in India.
+- Deepinder Goyal created the device based on his "Gravity Ageing Hypothesis," which claims gravity pulls blood away from the brain and accelerates aging.
+- The device tracks heart rate, sleep, temperature, VO2 max, and a flagship metric called "BrainFlow," which aims to estimate blood flow to the brain using optical sensors.
+- It also uses motion sensors to capture the wearer's voice via skull vibrations without a microphone, a feature called "roomdeaf audio."
+- Critics and members of the medical community have raised doubts about the scientific validity of the device's concepts and claims.
+
+**Numbers and names to remember:**
+- Deepinder Goyal: Founder of Temple and Zomato.
+- ₹85,000: Price of the Temple device.
+- Early 2027: Expected shipping date for the first batch.
+- PV Sindhu and Shubman Gill: Indian athletes seen wearing the device.
+- Continue Research: Biological research initiative founded by Goyal.
+- Longevous: London-based longevity medical firm acquired by Temple in August 2026.
+
+**Why it matters:**
+Temple marks an ambitious attempt to push consumer wearable technology to the head to gather subtle health signals. However, its high price and unproven medical claims highlight the growing tension between tech-driven longevity trends and traditional medical science.
+
+**Key terms:**
+- Photoplethysmography (PPG): A technique that uses light sensors to measure blood volume shifts and heart rate.
+- Gravity Ageing Hypothesis: Deepinder Goyal's theory proposing that gravity shortens lifespan by pulling blood away from the brain.
+- BrainFlow: Temple's metric designed to estimate relative changes in blood flow to the brain using optical light sensors.
+- Roomdeaf audio: A feature that tracks speech using motion sensors to pick up skull vibrations rather than relying on a microphone.
+
+---
+
 # A Post-Quantum Internet
 *2026-12-10* · [Original article](https://www.dot.news/post/6b1923b22647660002508427)
 

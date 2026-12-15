@@ -1,3 +1,32 @@
+# Bibi's Day Out
+*2026-12-16* · [Original article](https://www.dot.news/post/6b200c42953e1d00029ed856)
+
+**In one line:** Benjamin Netanyahu has been replaced as Israel's prime minister by Gadi Eisenkot following decades in power and intense regional conflict.
+
+**Key points:**
+- Gadi Eisenkot was sworn in as Israel's prime minister, pledging to bring new leadership and move past the events of October 7.
+- Benjamin Netanyahu overstayed his time during his final speech and applauded supporters who clashed with police over the weekend.
+- The ongoing Middle East turmoil includes the October 7, 2023 Hamas attacks that killed roughly 1,200 people and took 251 hostages in Israel.
+- Israeli military actions in Gaza have resulted in high Palestinian casualties, widespread destruction of homes, severe food shortages, and accusations of genocide by a UN commission.
+- Conflict in the region expanded after Israeli and U.S. strikes killed Iran's Supreme Leader, Ayatollah Ali Khamenei.
+
+**Numbers and names to remember:**
+- People: Benjamin Netanyahu, Gadi Eisenkot, Abraham, Adolf Hitler, Albert Einstein, Ayatollah Ali Khamenei.
+- Organisations and Groups: United Nations (UN), Hamas, Axis of Resistance (Houthis, Hezbollah), Israeli Labor Party, Likud, World Health Organization (WHO).
+- Places: Israel, Palestine, Jerusalem, Gaza Strip, West Bank, Egypt, Jordan, Syria, Lebanon, Iraq, Yemen, Iran, Strait of Hormuz.
+- Dates and Figures: Nearly 20 of the last 30 years (Netanyahu in power), 1915, 1917, 1947, 1948, 1967, 1973, October 7, 2023, 1,200 killed, 251 hostages, 40 times more Palestinian deaths than Israeli deaths, 90% of Gaza residential buildings damaged or destroyed.
+
+**Why it matters:**
+The change in leadership ends Benjamin Netanyahu's multi-decade political dominance during one of the most severe conflicts in Israel's history. New leadership under Gadi Eisenkot must navigate massive domestic political divisions and widespread regional warfare.
+
+**Key terms:**
+- Nakba: Meaning "catastrophe," referring to the displacement of nearly half of the Palestinian population in 1948.
+- Zionist movement: A movement launched in the 1800s to establish a Jewish homeland.
+- Axis of Resistance: An informal alliance of Middle Eastern militaries and groups opposing Israel, including Iran, Syria, Hezbollah, and the Houthis.
+- Likud: A right-wing Israeli political party that prioritizes national security and sovereignty.
+
+---
+
 # A Brave New World: Are we approaching a post-literate society?
 *2026-12-14* · [Original article](https://www.dot.news/post/6b1d3234b9c5a400024e2e93)
 

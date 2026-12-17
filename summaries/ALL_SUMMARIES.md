@@ -1,3 +1,37 @@
+# Bon Voyager
+*2026-12-17* · [Original article](https://www.dot.news/post/6b22bd34b80b7700029e5eca)
+
+**In one line:** NASA’s Voyager 1 spacecraft has become the farthest human-made object in history, reaching a distance of one light-day from Earth.
+
+**Key points:**
+- Voyager 1 is now about 25 billion kilometres (one light-day) away from Earth, taking two full days for radio signals to make a round trip.
+- Launched in 1977, Voyager 1 and Voyager 2 took advantage of a rare planetary alignment that occurs only once every 176 years.
+- The probes used "gravity assist" maneuvers to gain speed and change direction using the gravitational pull of planets without burning extra fuel.
+- Both spacecraft carry a "Golden Record" containing images, natural sounds, music, and greetings from Earth for potential extraterrestrial life.
+- Voyager 1 produced major scientific discoveries, including the first active volcano found outside Earth on Jupiter's moon Io and detailed images of Saturn's rings.
+
+**Numbers and names to remember:**
+- 1 light-day (~25 billion kilometres): distance Voyager 1 has reached from Earth.
+- 176 years: frequency of the planetary alignment used for the mission route.
+- 1977: year Voyager 2 (August 20) and Voyager 1 (September 5) launched.
+- 70 kilobytes: total memory shared across Voyager's three onboard computers.
+- Gary Flandro: graduate student who discovered the timing of the rare planetary alignment.
+- Carl Sagan: scientist who led the NASA committee that selected the Golden Record contents.
+- NASA / JPL (Jet Propulsion Laboratory): space agency and lab behind the Voyager program.
+- Deep Space Network (DSN): network of giant radio antennas in Spain, Australia, and the US that communicates with the spacecraft.
+
+**Why it matters:**
+Voyager 1 marks humanity's furthest reach into space, providing unprecedented scientific data while transitioning into interstellar space.
+
+**Key terms:**
+- Interstellar travel: travelling between different star systems.
+- Light-day: the distance light travels in one day, roughly 25 billion kilometres.
+- Gravity assist: a spaceflight technique that uses a planet's gravity to boost a spacecraft's speed and change its course.
+- Golden Record: a gold-plated copper disc attached to each Voyager spacecraft carrying audio and visual records of Earth.
+- Deep Space Network (DSN): NASA's worldwide network of radio antennas used to communicate with deep-space missions.
+
+---
+
 # Bibi's Day Out
 *2026-12-16* · [Original article](https://www.dot.news/post/6b200c42953e1d00029ed856)
 

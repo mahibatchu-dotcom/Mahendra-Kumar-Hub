@@ -1,3 +1,35 @@
+# Some Animals Are More Equal Than Others
+*2026-12-20* · [Original article](https://www.dot.news/post/6b26b7c31607810002542309)
+
+**In one line:** Human relationships with animals are often irrational and hypocritical, guided by culture and psychological biases rather than consistent moral logic.
+
+**Key points:**
+- On November 24, 1933, Nazi Germany passed strict animal welfare laws under Adolf Hitler, revealing a stark contrast between their care for animals and their atrocities against humans.
+- Broiler chickens in India are legally bred to reach 2.5 kg in 40 days, causing severe physical suffering, while traditional cockfighting is illegal under the Prevention of Cruelty to Animals Act.
+- Psychologists use concepts like moral licensing and moral dumbfounding to explain why humans defend some animals while contributing to the harm of others.
+- The United States Animal Welfare Act legally excludes many species, including birds, rats, mice, and farm livestock, from its definition of an "animal."
+- Anthrozoologist James Serpell created a framework classifying animals based on human emotion (love vs. loathing) and practical value (useful vs. detrimental), though these classifications shift across different cultures and eras.
+
+**Numbers and names to remember:**
+- November 24, 1933: The date Nazi Germany enacted comprehensive animal protection laws.
+- Adolf Hitler: Dictator of Nazi Germany who was vegetarian and enacted strict animal welfare laws.
+- 2.5 kg in 40 days: The explosive growth rate and age at which broiler chickens reach slaughter weight.
+- 5 million tonnes: The amount of broiler chicken meat produced annually in India.
+- Madras High Court: The Indian court that affirmed the illegality of cockfighting.
+- James Serpell: Anthrozoologist who created a grid to classify human attitudes toward animals.
+- George Orwell: Author quoted for stating, "All animals are equal, but some animals are more equal than others."
+
+**Why it matters:**
+The article highlights how human ethics regarding animal welfare are shaped by cultural norms and subconscious mental shortcuts rather than objective logic. It shows how legal systems and individual choices often normalize extreme inconsistencies in how different species are treated.
+
+**Key terms:**
+- Moral Licensing: A mental bias where performing a good deed makes a person feel permitted to act less ethically later.
+- Moral Dumbfounding: Adhering to a moral belief even when unable to provide a clear, logical reason for it.
+- Anthrozoologist: A scientist who studies the relationships and interactions between humans and animals.
+- Broiler: A chicken raised specifically for meat production.
+
+---
+
 # A Hat-Trick of Trade Deals (*Conditions Apply)
 *2026-12-18* · [Original article](https://www.dot.news/post/6b24151c0448120002256258)
 

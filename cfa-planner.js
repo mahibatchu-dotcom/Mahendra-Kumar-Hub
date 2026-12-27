@@ -196,13 +196,13 @@ export function initCfaPlanner(deps) {
     if(button)button.disabled=true;
     try{
       const data={};
-      data["reviews."+stage]={doneOn:onDate,rating};
-      data["retries."+stage]=rating==="hard"?{dueOn:plus(onDate,1),doneOn:null}:null;
+      data["reviews.d"+stage]={doneOn:onDate,rating};
+      data["retries.d"+stage]=rating==="hard"?{dueOn:plus(onDate,1),doneOn:null}:null;
       await updateDoc(chDoc(ch.id),data);
     }catch(e){$("cpDueStatus").textContent="Couldn't save revision. Try again.";console.error(e);}
   }
   async function markRetry(ch,stage,onDate) {
-    try {const f={};f["retries."+stage+".doneOn"]=onDate;await updateDoc(chDoc(ch.id),f);}
+    try {const f={};f["retries.d"+stage+".doneOn"]=onDate;await updateDoc(chDoc(ch.id),f);}
     catch(e){$("cpDueStatus").textContent="Couldn't save the follow-up.";console.error(e);}
   }
   function renderDay(plan) {
@@ -214,7 +214,7 @@ export function initCfaPlanner(deps) {
     for(const ch of chapters) {
       for(const stage of REVIEW_DAYS) {
         const dueOn=plus(ch.studiedOn,stage);
-        if(dueOn<=viewDate && !ch.reviews?.[stage]){
+        if(dueOn<=viewDate && !ch.reviews?.["d"+stage]){
           n++; if(dueOn<viewDate)overdue++;
           const row=make("div","cp-task");
           const info=make("div","cp-grow");
@@ -230,7 +230,7 @@ export function initCfaPlanner(deps) {
           btn.onclick=()=>markReview(ch,stage,rating.value,today());
           row.append(info,rating,btn);due.appendChild(row);
         }
-        const retry=ch.retries?.[stage];
+        const retry=ch.retries?.["d"+stage];
         if(retry?.dueOn && !retry.doneOn && retry.dueOn<=viewDate){
           n++;if(retry.dueOn<viewDate)overdue++;
           const row=make("div","cp-task");
@@ -296,8 +296,8 @@ export function initCfaPlanner(deps) {
     const list=chapters.filter(c=>f==="all"||c.topic===f).sort((a,b)=>b.studiedOn.localeCompare(a.studiedOn));
     if(!list.length) {box.appendChild(make("p","muted",loading?"Loading chapters…":"No chapters logged yet. Add the first one above."));return;}
     for(const ch of list) {
-      const next=REVIEW_DAYS.find(stage=>!ch.reviews?.[stage]);
-      const count=REVIEW_DAYS.filter(stage=>!!ch.reviews?.[stage]).length;
+      const next=REVIEW_DAYS.find(stage=>!ch.reviews?.["d"+stage]);
+      const count=REVIEW_DAYS.filter(stage=>!!ch.reviews?.["d"+stage]).length;
       const item=make("div","cp-chapter");
       const left=make("div","cp-grow");
       left.append(make("b","",ch.title),make("div","muted",subName(ch.topic)+" · Studied "+nice(ch.studiedOn)));

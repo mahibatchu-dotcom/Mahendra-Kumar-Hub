@@ -1300,11 +1300,11 @@ loadNotes();
 
 /* ================= CFA ================= */
 const TOPICS = [
-  ["ethics", "Ethical and Professional Standards", "15–20%"], ["quant", "Quantitative Methods", "6–9%"],
+  ["ethics", "Ethical and Professional Standards", "10–15%"], ["quant", "Quantitative Methods", "11–14%"],
   ["econ", "Economics", "6–9%"], ["fsa", "Financial Statement Analysis", "11–14%"],
-  ["corp", "Corporate Issuers", "6–9%"], ["equity", "Equity Investments", "11–14%"],
-  ["fi", "Fixed Income", "11–14%"], ["deriv", "Derivatives", "5–8%"],
-  ["alts", "Alternative Investments", "7–10%"], ["pm", "Portfolio Management", "8–12%"],
+  ["corp", "Corporate Finance", "6–9%"], ["equity", "Equities", "11–14%"],
+  ["fi", "Fixed Income", "11–14%"], ["deriv", "Derivatives and Risk Management", "6–9%"],
+  ["alts", "Alternative Investments", "6–9%"], ["pm", "Portfolio Construction", "8–12%"],
 ];
 const tName = k => k === "mock" ? "Mock / revision" : k === "other" ? "Other" : (TOPICS.find(t => t[0] === k) || [k, k])[1];
 for (const sel of [$("logTopic"), $("bookTopic")]) {

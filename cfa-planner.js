@@ -225,7 +225,9 @@ export function initCfaPlanner(deps) {
             const op=make("option","",l);op.value=v;rating.appendChild(op);
           });
           const btn=make("button","pill","Mark reviewed");btn.dataset.review=ch.id+":"+stage;
-          btn.onclick=()=>markReview(ch,stage,rating.value,viewDate);
+          const future = viewDate > today();
+          if(future){btn.disabled=true;btn.title="Complete revisions on or after their due date.";rating.disabled=true;}
+          btn.onclick=()=>markReview(ch,stage,rating.value,today());
           row.append(info,rating,btn);due.appendChild(row);
         }
         const retry=ch.retries?.[stage];
@@ -235,7 +237,9 @@ export function initCfaPlanner(deps) {
           const info=make("div","cp-grow");
           info.appendChild(make("b","",ch.title));
           info.appendChild(make("div","muted",subName(ch.topic)+" · Extra practice (marked difficult) · Due "+nice(retry.dueOn)));
-          const btn=make("button","pill","Done");btn.onclick=()=>markRetry(ch,stage,viewDate);
+          const btn=make("button","pill","Done");
+          if(viewDate>today()){btn.disabled=true;btn.title="Complete follow-up practice on the actual day.";}
+          btn.onclick=()=>markRetry(ch,stage,today());
           row.append(info,btn);due.appendChild(row);
         }
       }
@@ -245,8 +249,8 @@ export function initCfaPlanner(deps) {
   }
   function renderSummary(plan) {
     const {cfg,mockStart}=plan;
-    $("cpStart").value=cfg.start;
-    $("cpMocks").value=String(cfg.mocks||12);
+    if(document.activeElement!==$("cpStart")) $("cpStart").value=cfg.start;
+    if(document.activeElement!==$("cpMocks")) $("cpMocks").value=String(cfg.mocks||12);
     const total=diff(cfg.start,cfg.exam);
     const box=$("cpSummary");box.replaceChildren();
     const stats=[
@@ -266,12 +270,9 @@ export function initCfaPlanner(deps) {
       " · Exam "+nice(cfg.exam)+(state().cfa?.examDate?"":" (assumed; set your exact date in CFA Today).");
   }
   async function setDifficulty(k,value) {
-    const obj={}, n=Number(value);obj["plannerDifficulties."+k]=n;
-    try {await updateDoc(planDoc(),obj);}
-    catch(e){
-      try{await setDoc(planDoc(),{plannerDifficulties:{[k]:n}},{merge:true});}
-      catch(err){$("cpSettingsStatus").textContent="Could not save difficulty setting.";console.error(err);}
-    }
+    const n=Number(value);
+    try{await setDoc(planDoc(),{plannerDifficulties:{[k]:n}},{merge:true});}
+    catch(err){$("cpSettingsStatus").textContent="Could not save difficulty setting.";console.error(err);}
   }
   function renderSubjects(plan) {
     const box=$("cpSubjects");box.replaceChildren();
@@ -294,7 +295,6 @@ export function initCfaPlanner(deps) {
     const f=$("cpFilter").value;
     const list=chapters.filter(c=>f==="all"||c.topic===f).sort((a,b)=>b.studiedOn.localeCompare(a.studiedOn));
     if(!list.length) {box.appendChild(make("p","muted",loading?"Loading chapters…":"No chapters logged yet. Add the first one above."));return;}
-    const upcoming=[];
     for(const ch of list) {
       const next=REVIEW_DAYS.find(stage=>!ch.reviews?.[stage]);
       const count=REVIEW_DAYS.filter(stage=>!!ch.reviews?.[stage]).length;

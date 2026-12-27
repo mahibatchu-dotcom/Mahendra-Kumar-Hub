@@ -144,7 +144,8 @@ export function initCfaPlanner(deps) {
       if(ch.studiedOn)completed.add(title);
     }
     const configured=Number(state().cfa?.progress?.[topic]?.total)||0;
-    return {total:Math.max(keys.size,configured,8),known:keys.size,done:completed.size};
+    const provisional=keys.size===0 && configured===0;
+    return {total:provisional?8:Math.max(1,keys.size,configured),known:keys.size,done:completed.size,provisional};
   }
   function perChapter(topic,plan) {
     const entry=plan.entries.find(x=>x.key===topic);

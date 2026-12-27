@@ -1333,10 +1333,10 @@ function startCfa(u) {
 
 function renderCfa() {
   $("examDate").value = cfa.examDate || "";
-  const target = new Date((cfa.examDate || "2027-02-01") + "T00:00:00");
+  const target = new Date((cfa.examDate || "2027-02-24") + "T00:00:00");
   $("days").textContent = Math.max(0, Math.ceil((target - new Date()) / 86400000));
   $("daysLbl").textContent = cfa.examDate ? "days to your exam" : "days to the February 2027 window";
-  $("dateHint").textContent = cfa.examDate ? "" : "Set the exact date once CFA Institute confirms it.";
+  $("dateHint").textContent = cfa.examDate ? "" : "Planning assumes 24 Feb 2027. Set your actual booked exam date here if different.";
 
   let done = 0, total = 0;
   $("topicList").innerHTML = "";

@@ -4,7 +4,7 @@ export function initCfaPlanner(deps) {
   const { $, fs, doc, collection, onSnapshot, addDoc, updateDoc, deleteDoc, setDoc, state, topics } = deps;
   const WEIGHTS = { ethics:12.5, quant:12.5, econ:7.5, fsa:12.5, corp:7.5, equity:12.5, fi:12.5, deriv:7.5, alts:7.5, pm:10 };
   const DIFFICULTY = { ethics:3, quant:4, econ:3, fsa:5, corp:2, equity:4, fi:5, deriv:4, alts:2, pm:3 };
-  const ORDER = ["quant", "fsa", "fi", "equity", "econ", "corp", "deriv", "alts", "pm", "ethics"];
+  const ORDER = topics.map(t => t[0]);
   const REVIEW_DAYS = [3, 7, 14, 30];
   const today = () => {
     const d = new Date(), p = n => String(n).padStart(2, "0");
@@ -53,6 +53,8 @@ export function initCfaPlanner(deps) {
     $("cpViewNext").onclick = () => { viewDate = plus(viewDate,1); render(); };
     $("cpViewDate").onchange = e => { if(e.target.value) viewDate=e.target.value; render(); };
     $("cpSubject").onchange = showSuggestions;
+    $("cpChapterName").addEventListener("input", renderChapterEstimate);
+    $("cpPlanOnly").onchange = () => { $("cpDateRow").hidden = $("cpPlanOnly").checked; };
     $("cpFilter").onchange = renderChapters;
     $("cpSave").onclick = savePlan;
     $("cpChapterForm").onsubmit = addChapter;
@@ -123,13 +125,41 @@ export function initCfaPlanner(deps) {
       let leftover=cfg.studyDays-entries.reduce((sum,e)=>sum+e.days,0);
       for(const item of ranks) { if(leftover<=0) break; entries[item.i].days++; leftover--; }
     }
-    let cursor=cfg.start;
-    for(const e of entries){
-      e.start=e.days?cursor:null;
-      e.end=e.days?plus(cursor,e.days-1):null;
-      cursor=plus(cursor,e.days);
-    }
     return {cfg,entries,mockStart:plus(cfg.start,cfg.studyDays)};
+  }
+  // Linked-book chapters plus any chapters entered directly by the learner.
+  // Unlisted chapter counts are estimated until the user adds their chapter list.
+  function inventory(topic) {
+    const keys=new Set(),completed=new Set();
+    for(const book of (state().books||[]).filter(b=>b.topic===topic)){
+      (book.structure||[]).forEach((section,i)=>(section.chapters||[]).forEach((ch,j)=>{
+        const title=(ch.title||"").trim().toLowerCase();if(!title)return;
+        keys.add(title);
+        if(book.done?.[i+"_"+j]) completed.add(title);
+      }));
+    }
+    for(const ch of chapters.filter(x=>x.topic===topic)){
+      const title=(ch.title||"").trim().toLowerCase();if(!title)continue;
+      keys.add(title);
+      if(ch.studiedOn)completed.add(title);
+    }
+    const configured=Number(state().cfa?.progress?.[topic]?.total)||0;
+    return {total:Math.max(keys.size,configured,8),known:keys.size,done:completed.size};
+  }
+  function perChapter(topic,plan) {
+    const entry=plan.entries.find(x=>x.key===topic);
+    if(!entry)return 0;
+    const {total,done}=inventory(topic);
+    return Math.max(.25,Math.round(entry.days/Math.max(1,total-done)*4)/4);
+  }
+  function renderChapterEstimate() {
+    const topic=$("cpSubject").value;
+    if(!topic)return;
+    const plan=allocate(),entry=plan.entries.find(x=>x.key===topic),info=inventory(topic);
+    if(!entry)return;
+    $("cpEstimate").textContent="Suggested ~"+perChapter(topic,plan)+" study day(s) per chapter. "+
+      entry.days+" days budgeted for "+subName(topic)+
+      (info.known?" across "+info.known+" known chapters.":" (provisional estimate: 8 chapters).");
   }
   async function savePlan() {
     const st=$("cpStart").value, mocks=Number($("cpMocks").value);
@@ -159,37 +189,38 @@ export function initCfaPlanner(deps) {
       list.appendChild(o);
     }
     $("cpSuggestionsNote").textContent=choices.size ? choices.size+" chapters available from your books. You can also type any chapter name." : "Type a chapter name, or add a book in the Books tab for suggestions.";
+    renderChapterEstimate();
   }
   async function addChapter(e) {
     e.preventDefault();
-    const st=state(), title=$("cpChapterName").value.trim(), topic=$("cpSubject").value, studiedOn=$("cpDate").value;
+    const st=state(), title=$("cpChapterName").value.trim(), topic=$("cpSubject").value;
+    const planOnly=$("cpPlanOnly").checked, studiedOn=planOnly?null:$("cpDate").value;
     const existing=chapters.some(ch=>ch.topic===topic && (ch.title||"").trim().toLowerCase()===title.toLowerCase());
-    if (!title || !studiedOn) return;
+    if (!title || (!planOnly && !studiedOn)) return;
     if (existing) { $("cpMsg").textContent="This chapter is already logged. Use its scheduled revisions below."; return; }
-    if(studiedOn>today()) { $("cpMsg").textContent="You can log a chapter after studying it, not for a future day."; return; }
+    if(studiedOn && studiedOn>today()) { $("cpMsg").textContent="You can log a chapter after studying it, not for a future day."; return; }
     const btn=$("cpAdd"); btn.disabled=true; $("cpMsg").textContent="Saving chapter…";
     try {
       await addDoc(collection(fs,"users",st.uid,"cfaRevisionChapters"), {
         topic,title,studiedOn,notes:$("cpChapterNote").value.trim(),reviews:{},retries:{},createdAt:Date.now()
       });
       $("cpChapterName").value=""; $("cpChapterNote").value="";
-      $("cpMsg").textContent="Chapter saved. Revisions scheduled for days 3, 7, 14 and 30.";
+      $("cpMsg").textContent=planOnly?"Chapter added. Study it whenever you choose, then mark it finished.":"Chapter saved. Reviews set for days 3, 7, 14 and 30.";
     } catch(err) {
       $("cpMsg").textContent="Couldn't save the chapter. Try again.";
       console.error(err);
     } finally {btn.disabled=false;}
   }
   function plannedTask(day, plan) {
-    const {cfg,entries,mockStart}=plan;
-    if(day<cfg.start) return "Plan starts "+nice(cfg.start)+".";
-    if(day>=cfg.exam) return day===cfg.exam ? "Exam day: light recall only. No new study." : "The exam date has passed.";
-    if(day>=mockStart) {
+    const {cfg,mockStart}=plan;
+    if(day<cfg.start)return "Plan starts "+nice(cfg.start)+".";
+    if(day>=cfg.exam)return day===cfg.exam?"Exam day — no new study.":"The exam date has passed.";
+    if(day>=mockStart){
       const i=diff(mockStart,day);
-      return (i%3===0) ? "Full mock "+(Math.floor(i/3)+1)+" + log your score and weak areas" :
-        (i%3===1 ? "Review the last mock: redo errors and examine weak chapters" : "Timed question sets, formulas and Ethics revision");
+      return i%3===0?"Suggested: full mock and review of weak areas":
+        i%3===1?"Suggested: review mock mistakes and weak chapters":"Suggested: timed practice and formula recall";
     }
-    const e=entries.find(x=>x.start && x.start<=day && x.end>=day);
-    return e ? "New study: "+e.name+" · chapters + practice questions" : "Catch-up or revision day";
+    return "Study whichever chapter you prefer. The planner sets your revisions after you finish it.";
   }
   async function markReview(ch,stage,rating,onDate) {
     const button=$("cpDue").querySelector('[data-review="'+ch.id+':'+stage+'"]');
@@ -212,6 +243,7 @@ export function initCfaPlanner(deps) {
     const due=$("cpDue");due.replaceChildren();
     let n=0,overdue=0;
     for(const ch of chapters) {
+      if(!ch.studiedOn)continue;
       for(const stage of REVIEW_DAYS) {
         const dueOn=plus(ch.studiedOn,stage);
         if(dueOn<=viewDate && !ch.reviews?.["d"+stage]){
@@ -280,8 +312,10 @@ export function initCfaPlanner(deps) {
       const div=make("div","cp-subject");
       const name=make("div","cp-grow");
       name.append(make("b","",row.name),make("div","muted","2027 exam weight ~"+row.weight+"% · "+Math.round(row.progress*100)+"% recorded progress"));
-      const dates=make("div","cp-subject-dates",row.days?nice(row.start)+" – "+nice(row.end):"No days allocated");
-      const days=make("b","cp-days",row.days+" d");
+      const inv=inventory(row.key);
+      const dates=make("div","cp-subject-dates",
+        "~"+perChapter(row.key,plan)+" study days/chapter"+(inv.known?" · "+inv.known+" chapters":" · 8 provisional chapters"));
+      const days=make("b","cp-days",row.days+" days");
       const difficulty=make("select");
       difficulty.setAttribute("aria-label","Difficulty for "+row.name);
       for(let i=1;i<=5;i++){const op=make("option","",i+" / 5");op.value=String(i);difficulty.appendChild(op);}
@@ -293,17 +327,31 @@ export function initCfaPlanner(deps) {
   function renderChapters() {
     const box=$("cpChapters");box.replaceChildren();
     const f=$("cpFilter").value;
-    const list=chapters.filter(c=>f==="all"||c.topic===f).sort((a,b)=>b.studiedOn.localeCompare(a.studiedOn));
+    const list=chapters.filter(c=>f==="all"||c.topic===f).sort((a,b)=>(b.studiedOn||"").localeCompare(a.studiedOn||"") || (a.title||"").localeCompare(b.title||""));
     if(!list.length) {box.appendChild(make("p","muted",loading?"Loading chapters…":"No chapters logged yet. Add the first one above."));return;}
     for(const ch of list) {
       const next=REVIEW_DAYS.find(stage=>!ch.reviews?.["d"+stage]);
       const count=REVIEW_DAYS.filter(stage=>!!ch.reviews?.["d"+stage]).length;
       const item=make("div","cp-chapter");
       const left=make("div","cp-grow");
-      left.append(make("b","",ch.title),make("div","muted",subName(ch.topic)+" · Studied "+nice(ch.studiedOn)));
-      const status=make("div","muted",count+"/4 reviews done"+(next?" · Next "+nice(plus(ch.studiedOn,next)):" · All standard reviews complete"));
+      left.append(make("b","",ch.title),make("div","muted",
+        subName(ch.topic)+" · ~"+perChapter(ch.topic,allocate())+" study days"));
+      const status=make("div","muted",ch.studiedOn
+        ? "Studied "+nice(ch.studiedOn)+" · "+count+"/4 reviews done"+
+          (next?" · Next "+nice(plus(ch.studiedOn,next)):" · All reviews completed")
+        : "Not yet studied · You choose when to start");
       left.appendChild(status);
       if(ch.notes)left.appendChild(make("div","muted",ch.notes));
+      const controls=make("div","cp-actions");
+      if(!ch.studiedOn){
+        const complete=make("button","pill","Mark studied today");
+        complete.onclick=async()=>{
+          complete.disabled=true;
+          try{await updateDoc(chDoc(ch.id),{studiedOn:today()});}
+          catch(e){$("cpMsg").textContent="Could not mark this chapter studied.";complete.disabled=false;}
+        };
+        controls.appendChild(complete);
+      }
       const remove=make("button","ghost","Remove");
       remove.setAttribute("aria-label","Remove "+ch.title);
       remove.onclick=async()=>{
@@ -312,7 +360,8 @@ export function initCfaPlanner(deps) {
         try{await deleteDoc(chDoc(ch.id));}
         catch(e){$("cpMsg").textContent="Couldn't remove the chapter.";remove.disabled=false;}
       };
-      item.append(left,remove);box.appendChild(item);
+      controls.appendChild(remove);
+      item.append(left,controls);box.appendChild(item);
       if(box.children.length>=60)break;
     }
     $("cpChapterCount").textContent=list.length+" chapters"+(list.length>60?" (showing 60)":"");

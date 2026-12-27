@@ -110,6 +110,23 @@
   .body strong { font-family: var(--ui); font-weight: 800; font-size: .92em; background: linear-gradient(transparent 55%, var(--mark-soft) 55%); }
   .back { display: none; margin-bottom: 16px; }
 
+
+  /* CFA chapter planner */
+  .cp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:10px; margin:12px 0; }
+  .cp-stat { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:2px; }
+  .cp-stat strong { font-size:1.45rem; }
+  .cp-stat span { font-size:.78rem; }
+  .cp-task,.cp-chapter,.cp-subject { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .cp-task:last-child,.cp-chapter:last-child,.cp-subject:last-child { border-bottom:0; }
+  .cp-grow { flex:1; min-width:180px; overflow-wrap:anywhere; }
+  .cp-grow .muted { margin-top:3px; font-size:.8rem; }
+  .cp-task select { max-width:110px; font-size:.82rem; padding:6px; }
+  .cp-subject select { font-size:.8rem; padding:6px; }
+  .cp-subject .cp-days { white-space:nowrap; min-width:38px; text-align:right; }
+  .cp-subject-dates { min-width:145px; color:var(--muted); font-size:.78rem; }
+  .cp-note { border-left:3px solid var(--mark); padding-left:12px; margin:10px 0; color:var(--muted); font-size:.86rem; }
+  @media (max-width:800px) { .cp-subject-dates { order:4; width:100%; } .cp-subject .cp-grow { min-width:55%; } }
+
   /* CFA */
   .count { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
   .count .days { font-family: var(--read); font-weight: 600; font-size: clamp(3.4rem, 11vw, 5.6rem); line-height: 1; letter-spacing: -0.03em; }
@@ -401,6 +418,7 @@
     <div class="wrap">
       <div class="subtabs">
         <button class="pill" data-sub="today" aria-selected="true">Today</button>
+        <button class="pill" data-sub="planner" aria-selected="false">Revision plan</button>
         <button class="pill" data-sub="topics" aria-selected="false">Topics</button>
         <button class="pill" data-sub="books" aria-selected="false">Books</button>
       </div>
@@ -426,6 +444,67 @@
             <button class="primary" type="submit">Log session</button>
           </form>
           <ul class="plain" id="sessions" style="margin-top:14px"></ul>
+        </div>
+      </section>
+
+
+      <section data-subview="planner" hidden>
+        <div class="panel">
+          <h2>CFA study and revision planner</h2>
+          <p class="cp-note">Study each chapter, then revise it on Days 3, 7, 14 and 30. Revising from memory and solving questions works better than just rereading. Difficult revisions get an extra practice task the next day.</p>
+          <div class="cp-grid" id="cpSummary"></div>
+          <p class="muted" id="cpWindow"></p>
+          <div class="row" style="margin-top:12px">
+            <label>Plan start date<input type="date" id="cpStart"></label>
+            <label>Final days reserved for mocks<select id="cpMocks"><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></label>
+            <button class="primary" id="cpSave" type="button">Save plan</button>
+          </div>
+          <p class="muted" id="cpSettingsStatus">Exam date is set in the CFA Today tab. Daily allocations are estimates; adjust the difficulty of each subject below.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Study and revision for a day</h2>
+          <div class="row" style="align-items:center;margin:8px 0 12px">
+            <button class="pill" id="cpViewPrev" type="button" aria-label="Previous day">‹</button>
+            <label>View date<input type="date" id="cpViewDate"></label>
+            <button class="pill" id="cpViewNext" type="button" aria-label="Next day">›</button>
+          </div>
+          <h3 id="cpDayTitle"></h3>
+          <p id="cpNewTask" style="font-weight:600"></p>
+          <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Revision tasks</h2><span class="muted" id="cpDueCount"></span></div>
+          <div id="cpDue"></div>
+          <p class="muted" id="cpDueStatus"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Log a chapter studied</h2>
+          <p class="muted" style="margin-top:0">Record the individual chapter you finished. A revision schedule is created automatically. This is separate from the hours log and book completion checkboxes.</p>
+          <form id="cpChapterForm">
+            <div class="row">
+              <label style="flex:1;min-width:160px">Subject<select id="cpSubject" required></select></label>
+              <label>Study date<input type="date" id="cpDate" required></label>
+            </div>
+            <label style="margin-top:10px">Chapter title<input id="cpChapterName" list="cpSuggestions" maxlength="160" placeholder="e.g. Duration and convexity" required autocomplete="off"></label>
+            <datalist id="cpSuggestions"></datalist>
+            <p id="cpSuggestionsNote" class="muted" style="font-size:.78rem;margin:4px 0"></p>
+            <label>Notes (optional)<input id="cpChapterNote" maxlength="400" placeholder="e.g. Need more practice on modified duration"></label>
+            <button class="primary" type="submit" id="cpAdd" style="margin-top:10px">Log chapter & schedule revisions</button>
+          </form>
+          <p class="muted" id="cpMsg"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Subject-wise allocation</h2>
+          <p class="muted" style="margin-top:0">Study days are distributed using 2027 Level I exam weight, your difficulty rating (1 = easy, 5 = difficult) and your progress recorded in the Books/Topics tabs. Actual chapter counts and available study hours may require adjusting this plan.</p>
+          <div id="cpSubjects"></div>
+        </div>
+
+        <div class="panel">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <h2 style="margin:0">Chapters you've studied</h2><span class="muted" id="cpChapterCount"></span>
+          </div>
+          <label style="max-width:280px;margin:12px 0">Filter subject<select id="cpFilter"></select></label>
+          <div id="cpChapters"></div>
         </div>
       </section>
 
@@ -847,6 +926,7 @@
 })();
 </script>
 <script type="module">
+import { initCfaPlanner } from "./cfa-planner.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup, signOut, onAuthStateChanged, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, collection, setDoc, addDoc, deleteDoc, updateDoc, getDoc, onSnapshot, query, orderBy, limit, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1234,13 +1314,18 @@ $("logDate").value = new Date().toLocaleDateString("en-CA");
 
 let ghToken = "";
 let uid = null, cfa = { examDate: "", weeklyTarget: 15, progress: {} }, sessions = [], books = [], geminiKey = "";
+const cfaPlanner = initCfaPlanner({
+  $, fs, doc, collection, onSnapshot, addDoc, updateDoc, deleteDoc, setDoc,
+  state: () => ({uid,cfa,books}), topics: TOPICS
+});
 const cfaDoc = () => doc(fs, "users", uid, "meta", "cfa");
 const privDoc = () => doc(fs, "users", uid, "meta", "private");
-const saveCfa = () => setDoc(cfaDoc(), cfa).catch(console.error);
+const saveCfa = () => setDoc(cfaDoc(), cfa, {merge:true}).catch(console.error);
 
 function startCfa(u) {
   uid = u;
   unsubs.push(onSnapshot(cfaDoc(), s => { cfa = { examDate: "", weeklyTarget: 15, progress: {}, ...(s.data() || {}) }; renderCfa(); }));
+  unsubs.push(cfaPlanner.start(u));
   unsubs.push(onSnapshot(query(collection(fs, "users", uid, "sessions"), orderBy("date", "desc"), limit(500)), q => { sessions = q.docs.map(d => ({ id: d.id, ...d.data() })); renderSessions(); }));
   unsubs.push(onSnapshot(query(collection(fs, "users", uid, "books"), orderBy("createdAt", "desc")), q => { books = q.docs.map(d => ({ id: d.id, ...d.data() })); renderBooks(); renderCfa(); }));
   unsubs.push(onSnapshot(privDoc(), s => { const d = s.data() || {}; geminiKey = d.geminiKey || ""; ghToken = d.githubToken || ""; $("keyBox").hidden = !!geminiKey; $("changeKey").hidden = !geminiKey; $("ghBox").hidden = !!ghToken; }));
@@ -1279,6 +1364,7 @@ function renderCfa() {
   $("ovPct").textContent = pct + "%"; $("ovBar").style.width = pct + "%";
   $("ovTxt").textContent = total ? `${done} of ${total} ${unit} done` : "Add your books, or set reading counts in the Topics tab.";
   renderSessions();
+  cfaPlanner.render();
 }
 
 function renderSessions() {
